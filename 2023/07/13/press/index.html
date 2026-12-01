@@ -1,0 +1,491 @@
+<!DOCTYPE html><html class="hide-aside" lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>压力机电气调试流程简述 | 愔辭</title><meta name="author" content="@空杯子要加冰"><meta name="copyright" content="@空杯子要加冰"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="设备上电Loading…… 调试程序下载程序在线相关设置 IP&#x2F;PG&#x2F;PC 无线方式有线方式 TCP&#x2F;IPv4IP地址172.53.*.* eg. 172.53.100.196172.53.*.* eg. 172.53.100.198 子网掩码255.255.0.0255.255.0.0     设置PG&#x2F;PC接口(指定尽量不选Auto)Intel(R) Ethernet Connection (">
+<meta property="og:type" content="article">
+<meta property="og:title" content="压力机电气调试流程简述">
+<meta property="og:url" content="https://wxy2582e.github.io/2023/07/13/press/index.html">
+<meta property="og:site_name" content="愔辭">
+<meta property="og:description" content="设备上电Loading…… 调试程序下载程序在线相关设置 IP&#x2F;PG&#x2F;PC 无线方式有线方式 TCP&#x2F;IPv4IP地址172.53.*.* eg. 172.53.100.196172.53.*.* eg. 172.53.100.198 子网掩码255.255.0.0255.255.0.0     设置PG&#x2F;PC接口(指定尽量不选Auto)Intel(R) Ethernet Connection (">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wxy2582e.github.io/img/avatar.png">
+<meta property="article:published_time" content="2023-07-13T10:00:00.000Z">
+<meta property="article:modified_time" content="2026-07-04T01:00:36.000Z">
+<meta property="article:author" content="@空杯子要加冰">
+<meta property="article:tag" content="press">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wxy2582e.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "压力机电气调试流程简述",
+  "url": "https://wxy2582e.github.io/2023/07/13/press/",
+  "image": "https://wxy2582e.github.io/img/avatar.png",
+  "datePublished": "2023-07-13T10:00:00.000Z",
+  "dateModified": "2026-07-04T01:00:36.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "@空杯子要加冰",
+      "url": "https://wxy2582e.github.io/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://wxy2582e.github.io/2023/07/13/press/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":152,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":52,"languages":{"author":"Author: @空杯子要加冰","link":"Link: ","source":"Source: 愔辭","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"top-center"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: true,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '压力机电气调试流程简述',
+  isHighlightShrink: true,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load', preloader.endLoading)
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="web_bg" style="background-image: url(/img/background.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">13</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> HOME</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> ARCHIVES</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> TAGS</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> CATEGORIES</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> WALLPAPER</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> LINK</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-regular fa-address-card"></i><span> ABOUT</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/default_top_img.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">愔辭</span></a><a class="nav-page-title" href="/"><span class="site-name">压力机电气调试流程简述</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> HOME</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> ARCHIVES</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> TAGS</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> CATEGORIES</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> WALLPAPER</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> LINK</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-regular fa-address-card"></i><span> ABOUT</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">压力机电气调试流程简述</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2023-07-13T10:00:00.000Z" title="Created 2023-07-13 18:00:00">2023-07-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-07-04T01:00:36.000Z" title="Updated 2026-07-04 09:00:36">2026-07-04</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2026-07-04 09:00:36&quot;}" hidden></div><h2 id="设备上电"><a href="#设备上电" class="headerlink" title="设备上电"></a>设备上电</h2><p>Loading……</p>
+<h2 id="调试"><a href="#调试" class="headerlink" title="调试"></a>调试</h2><h3 id="程序下载"><a href="#程序下载" class="headerlink" title="程序下载"></a>程序下载</h3><div class="note info flat"><p>程序在线相关设置</p>
+<details class="toggle" ><summary class="toggle-button" style="">IP/PG/PC</summary><div class="toggle-content"><table style="text-align: center; white-space: nowrap;">
+<tr><td colspan="2"></td><td>无线方式</td><td>有线方式</td></tr>
+<tr><td rowspan="2">TCP/IPv4</td><td>IP地址</td><td>172.53.<mark class="hl-label blue">*.*</mark> eg. 172.53.100.196</td><td>172.53.<mark class="hl-label blue">*.*</mark> eg. 172.53.100.198</td></tr>
+<tr><td>子网掩码</td><td>255.255.<mark class="hl-label blue">0.0</mark></td><td>255.255.<mark class="hl-label blue">0.0</mark></td></tr>
+    <tr><td colspan="2">设置PG/PC接口<del>(指定尽量不选Auto)</del></td><td><mark class="hl-label blue">Intel(R) Ethernet</mark> Connection (18) I219-LM.<mark class="hl-label blue">TCPIP</mark>.1</td><td>Realtek RTL8852BE <mark class="hl-label blue">WiFi 6 802.11ax</mark> PCIe Adapter.<mark class="hl-label blue">TCPIP</mark>.1</td></tr>
+</table>
+
+</div></details>
+
+<p>根据<strong>原理图</strong>设置IPv4地址同网段, PG&#x2F;PC接口选择对应网口</p>
+</div>
+
+<p>TCP&#x2F;IPv4地址配置补充说明:</p>
+<blockquote>
+<p>后期增加MES配置后，访问路由网络可能会跳转至厂家自己的网络导致无线功能无法访问设备，可以对路由器的“LAN口设置”进行指定IP地址配置[与设备同网段，e.g. 172.53.0.1 &#x2F; 255.255.0.0]，进行以上配置后控制面板-&gt;适配器设置内TCP&#x2F;IPv4可改为“自动获得IP地址”, 详情可参阅 </p>
+</blockquote>
+<h4 id="PLC"><a href="#PLC" class="headerlink" title="PLC"></a>PLC</h4><p>部分可提前修改程序:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC167 工作台-泵站输出:: 程序段9: 工作台泵站阀组:: 工作台泵站电机接触器&#x3D;08-KM31 -|&#x2F;|-</p>
+<!-- PLC程序下载截图 -->
+
+<p><img src="/"></p>
+<h4 id="HMI"><a href="#HMI" class="headerlink" title="HMI"></a>HMI</h4><!-- HMI程序下载截图 -->
+
+<p><img src="/"></p>
+<h4 id="分站模块配站"><a href="#分站模块配站" class="headerlink" title="分站模块配站"></a>分站模块配站</h4><p>设备组态 -&gt; 网络视图 -&gt;&gt;</p>
+<!-- 分配IP截图 -->
+
+<p><img src="/"></p>
+<!-- PLC/HMI故障合集S -->
+
+<!-- PLC/HMI故障合集E -->
+
+
+<h3 id="控制字单机"><a href="#控制字单机" class="headerlink" title="控制字单机"></a>控制字单机</h3><h3 id="阀组对信号"><a href="#阀组对信号" class="headerlink" title="阀组对信号"></a>阀组对信号</h3><h4 id="准备"><a href="#准备" class="headerlink" title="准备"></a>准备</h4><p>(目的: KA101_Q680.0&#x2F;KA102_Q680.1有输出[对阀时Y1_Q7.0&#x2F;Y2_Q7.1有输出])【压机安全阀输出使能】–详见原理图: KA101&#x2F;KA102</p>
+<p>故障-离合器安全阀Y1&#x2F;Y2检测不到位: 模具更换模式下进行复位</p>
+<p>F01 安全 FB4192 安全-安全区域控制<br>  程序段6: 压机安全一般条件 压机受控电源接通 短<br>  程序段9: 压机区域正常 区域&#x2F;光幕&#x2F;门 短<br>  程序段19: 安全使能|压机运动: 上&#x2F;下料机器人允许滑块动作 短</p>
+<p>F01 安全 FB4012 安全-急停控制_R<br>  程序段2: 整线急停正常 自动化急停正常 短</p>
+<p>F01 安全 FB4005 安全-电源输出<br>  程序段2: 受控电源输出 输出 短</p>
+<p>!工作台夹紧泵站电机:<br>  F09 工作台单元 FC167 工作台-泵站输出<br>    程序段9: 工作台泵站阀组 工作台泵站电机接触器&#x3D;08-KM31 断</p>
+<h4 id="阀组-以变量表为依据"><a href="#阀组-以变量表为依据" class="headerlink" title="阀组[以变量表为依据!!!]"></a>阀组[以变量表为依据!!!]</h4><h5 id="IO-Bed"><a href="#IO-Bed" class="headerlink" title="IO_Bed"></a>IO_Bed</h5><p>①地坑-综合液压泵站: 11 阀 2 电机 11 检测</p>
+<p>工作台蓄能器阀(状态直通) &#x2F; 冷却水控制阀 &#x2F; 工作台无压启动阀</p>
+<p>工作台夹紧阀 &#x2F; 工作台放松阀 &#x2F; 工作台顶起阀 &#x2F; 工作台落下阀</p>
+<p>前废料门打开阀 &#x2F; 前废料门关闭阀 &#x2F; 后废料门打开阀 &#x2F; 后废料门关闭阀</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>&#x2F;&#x2F;湿式离合器电机接触器 &#x2F; 工作台夹紧电机接触器</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>冷却水流量检测01-SP79 SM2000 &#x2F; 冷却油出油过滤器01-SP70</p>
+<p>冷却水出水压力 - 压力表</p>
+<p>压力油出油口过滤器01-SP72</p>
+<p>液压油箱油位检测01-SF6 LR3000</p>
+<p>夹紧电机出油口滤油器堵塞01-SP33</p>
+<p>液压油温检测01-TG4 TR2439</p>
+<p>离合器压力油检测01-SP41 PN2071</p>
+<p>工作台系统压力01-SP25 PN2071 &#x2F; 工作台放松压力01-SP22 PN2071 &#x2F; 工作台夹紧压力01-SP23 PN2071</p>
+<p>②地坑-综合润滑泵站: 4阀 2电机 8检测</p>
+<p>气动泵阀 &#x2F; 卸荷阀 &#x2F; 加热循环控制阀 &#x2F; 旁路过滤阀</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>&#x2F;&#x2F;润滑电机接触器 &#x2F; 液压保护电机接触器</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>气动泵吸油口滤油器堵塞01-SP7 &#x2F; 气动泵出油口滤油器堵塞01-SP8</p>
+<p>液压保护压力检测01-SP2</p>
+<p>润滑出油过滤器堵塞01-SP13</p>
+<p>润滑油温检测 01-TG2 TR2439</p>
+<p>润滑压力检测 01-SP1 PN2071</p>
+<p>润滑油位检测 01-SF1 LR3000</p>
+<p>液压保护出油口滤油器堵塞 01-SP75</p>
+<p>③地坑-气垫: 6[+4] 阀</p>
+<p>气垫高压进气阀 &#x2F; 气垫高压进气关闭阀 &#x2F; 气垫低压进气阀 &#x2F; 气垫低压快排阀</p>
+<p>气垫进气阀 &#x2F; 气垫排气阀</p>
+<p>[闭锁阀1# &#x2F; 闭锁阀2# &#x2F; 闭锁阀3# &#x2F; 闭锁阀4#]</p>
+<h5 id="IO-MCP-IO-CRN"><a href="#IO-MCP-IO-CRN" class="headerlink" title="IO_MCP &#x2F; IO_CRN"></a>IO_MCP &#x2F; IO_CRN</h5><p>④横梁: 11 阀 1 电机 5 检测</p>
+<p>双阀控制继电器1# &#x2F; 双阀控制继电器2#</p>
+<p>(Y1&#x2F;Y2[同时强制, 前提: KA101&#x2F;KA102通])</p>
+<p>定量阀Y3继电器 &#x2F; 软制动阀Y4继电器 &#x2F; 控制阀Y4.1继电器</p>
+<p>软离合阀Y5继电器 &#x2F; 蓄能器阀Y6继电器</p>
+<p>飞轮刹车阀[气动控制, 正常状态刹车阀不得电, 刹车块顶起, 限位断; 主电机启动时刹车阀得电, 刹车块回退, 限位通]</p>
+<p>平衡器进气阀 &#x2F; 平衡器排气阀 &#x2F; 平衡器润滑阀</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>&#x2F;&#x2F; 主电机风机接触器</p>
+<p>++++++++++++++++++++++++++++++</p>
+<p>安全阀Y1+Y2检测1# &#x2F; 安全阀Y1+Y2检测2#</p>
+<p>离合器压力检测 02-SP26 PN3092 &#x2F; 离合器流量计 02-SP42 SBY246</p>
+<p>平衡器压力 01-SPP16 PN2093</p>
+<p>⑤立柱: 2 阀</p>
+<p>气垫润滑阀1# &#x2F; 气垫润滑阀2#</p>
+<h3 id="主电机优化"><a href="#主电机优化" class="headerlink" title="主电机优化"></a>主电机优化</h3><p>优化参照: <ul class="series-items"><li><a href="/2023/07/13/s120/" title="S120变频器(主电机)优化流程(SIMOTION SCOUT)">S120变频器(主电机)优化流程(SIMOTION SCOUT)</a></li></ul></p>
+<p>主电机S120此处可以提前更改名称为 p*-mdv, 后期 PLD445 同步配置需名称一致</p>
+<p>注: 需要确认更改参数 p2000 &#x2F; p492 &#x2F; p1300 ……</p>
+<p>&#x2F;&#x2F; p1120 &#x2F; p1121[Ramp时间]: 电机优化时设置 60s, 根据技术协议更改数值至 -&gt;40s</p>
+<p>(注!!! 此处时间由大改小有效, 由小改大需进一步验证)</p>
+<h3 id="滑块锁紧器"><a href="#滑块锁紧器" class="headerlink" title="滑块锁紧器"></a>滑块锁紧器</h3><p>阀组对阀, 限位对信号[一组 4 阀 4 限位(NO&#x2F;NC)]</p>
+<p>锁紧区域说明:<br>  高位置下锁紧, 低位置上锁紧, 注意临界值取值验证: [950,1150]、(1150,1350]</p>
+<h3 id="润滑电机-离合器电机-主电机"><a href="#润滑电机-离合器电机-主电机" class="headerlink" title="润滑电机&#x2F;离合器电机&#x2F;主电机"></a>润滑电机&#x2F;离合器电机&#x2F;主电机</h3><h3 id="提升门-END"><a href="#提升门-END" class="headerlink" title="提升门 - END"></a>提升门 - END</h3><div class="note danger flat"><p>程序段: 保持 断开</p>
+</div>
+
+<p>F02 压机单元 FC4 压机单元-安全信号输入:: 程序段31: 安全信号输入 -&gt; 字节30: 提升门打开&#x2F;关闭使能 -||- </p>
+<h4 id="打开"><a href="#打开" class="headerlink" title="打开:"></a>打开:</h4><p>F07 门单元 FC122&#x2F;124 门-左&#x2F;右提升门打开:: 程序段3: 无紧急停止 :: 全行程限位故障&#x2F;上限位故障 -||-</p>
+<p>F07 门单元 FC122&#x2F;124 门-左&#x2F;右提升门打开:: 程序段5: 完成 -|&#x2F;|-</p>
+<p>F07 门单元 FC122&#x2F;124 门-左&#x2F;右提升门打开:: 程序段10: 保持 -|&#x2F;|-</p>
+<h4 id="关闭"><a href="#关闭" class="headerlink" title="关闭:"></a>关闭:</h4><p>F07 门单元 FC123&#x2F;125 门-左&#x2F;右提升门关闭:: 程序段3: 无紧急停止 :: 工作台开进&#x2F;开出控制完成 -||-</p>
+<p>F07 门单元 FC123&#x2F;125 门-左&#x2F;右提升门关闭:: 程序段3: 无紧急停止 :: 下限位故障&#x2F;下限位不同步 -||-</p>
+<p>F07 门单元 FC123&#x2F;125 门-左&#x2F;右提升门关闭:: 程序段5: 完成 -|&#x2F;|-</p>
+<div class="note info flat"><p>全行程限位仅在提升门关闭到位时断开, 其他位置通状态!</p>
+</div>
+
+
+
+<h3 id="工作台"><a href="#工作台" class="headerlink" title="工作台"></a>工作台</h3><h4 id="夹紧泵站电机"><a href="#夹紧泵站电机" class="headerlink" title="夹紧泵站电机"></a>夹紧泵站电机</h4><div class="note info flat"><p>工作台夹紧泵站系统压力: &gt;145bar</p>
+</div>
+
+<p>以下操作目的: 夹紧泵站电机持续运行直至调整完成高压&gt;140bar</p>
+<h5 id="方式一-强制泵站电机接触器"><a href="#方式一-强制泵站电机接触器" class="headerlink" title="方式一: 强制泵站电机接触器"></a>方式一: 强制泵站电机接触器</h5><h5 id="方式二"><a href="#方式二" class="headerlink" title="方式二:"></a>方式二:</h5><p>1&gt; 按下主控制板急停按钮</p>
+<p>2&gt; 程序修改:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC166 工作台-泵站电机:: 程序段3: 工作台泵站电机运行超时 -| |-</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC166 工作台-泵站电机:: 程序段5: 完成 :: -|&#x2F;|-</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC167 工作台-泵站输出:: 程序段9: 工作台泵站阀组 :: 工作台泵站电机接触器&#x3D;08-KM31 去除短接点</p>
+<p>3&gt; 取消急停按钮, 急停复位 -&gt; 工作台夹紧泵站电机运行</p>
+<p>4&gt; 调整系统压力: &gt;&#x3D;145bar</p>
+<p>5&gt; 调整完成后, 程序修改:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC166 工作台-泵站电机:: 程序段3: 工作台泵站电机运行超时 去除短接点</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC166 工作台-泵站电机:: 程序段5: 完成 :: 去除短接点</p>
+<p>6&gt; 工作台夹紧泵站电机正常运行至目标压力停止[低压&lt;110 启动 &#x2F; 高压&gt;140 停止]</p>
+<h4 id="放松-顶起-落下-夹紧"><a href="#放松-顶起-落下-夹紧" class="headerlink" title="放松&#x2F;顶起&#x2F;落下&#x2F;夹紧"></a>放松&#x2F;顶起&#x2F;落下&#x2F;夹紧</h4><p>短接相关条件:</p>
+<p>F09 工作台单元 FC162&#x2F;163&#x2F;164&#x2F;165 工作台-放松&#x2F;顶起&#x2F;落下&#x2F;夹紧 :: 程序段3: 无紧急停止 :: -| |-</p>
+<p><del>FC162 工作台-放松 :: 程序段5: 完成 :: -| |-</del></p>
+<h4 id="开进-开出"><a href="#开进-开出" class="headerlink" title="开进&#x2F;开出"></a>开进&#x2F;开出</h4><p>1&gt; 电机优化参照: <ul class="series-items"><li><a href="/2023/07/13/g120/" title="G120变频器(工作台/滑块调整)优化流程(SIMOTION SCOUT / TIA)">G120变频器(工作台/滑块调整)优化流程(SIMOTION SCOUT / TIA)</a></li></ul></p>
+<p>2&gt; 程序修改:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC168&#x2F;169 工作台-左工作台开进&#x2F;开出 :: 程序段3: 无紧急停止 :: 相关条件 -| |-</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F09 工作台单元 FC168&#x2F;169 工作台-左工作台开进&#x2F;开出 :: 程序段5: 完成  :: 左工作台开进&#x2F;开出完成 -|&#x2F;|-</p>
+<p>3&gt; 安全配置[整线安全满足后更改!!!]</p>
+<h4 id="模具识别-气源阀"><a href="#模具识别-气源阀" class="headerlink" title="模具识别&#x2F;气源阀"></a>模具识别&#x2F;气源阀</h4><h5 id="模具识别"><a href="#模具识别" class="headerlink" title="模具识别"></a>模具识别</h5><div class="note info flat"><p>信号点短接24V</p>
+</div>
+
+
+
+<h5 id="气源阀"><a href="#气源阀" class="headerlink" title="气源阀"></a>气源阀</h5><p>F09 工作台单元 FC173 工作台-气源阀控制 :: 程序段1: 气源阀动作条件OK :: [左&#x2F;右提升门关闭控制完成]&#x2F;[工作台夹紧控制完成]&#x2F;[左&#x2F;右工作台开进控制完成[上一级]] -| |-</p>
+<div class="note info flat"><p>气源阀说明: <mark class="hl-label red">红A</mark> <mark class="hl-label green">绿B</mark> [B口常通]</p>
+</div>
+
+
+
+<h3 id="废料门"><a href="#废料门" class="headerlink" title="废料门"></a>废料门</h3><h3 id="滑块"><a href="#滑块" class="headerlink" title="滑块"></a>滑块</h3><h3 id="拉伸垫"><a href="#拉伸垫" class="headerlink" title="拉伸垫"></a>拉伸垫</h3><h3 id="机械凸轮"><a href="#机械凸轮" class="headerlink" title="机械凸轮"></a>机械凸轮</h3><h3 id="离合器标定"><a href="#离合器标定" class="headerlink" title="离合器标定"></a>离合器标定</h3><div class="note info flat"><p>离合器压力油低油压:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F08 离合器单元 FC159 离合器泵站-故障 :: 程序段16: 故障-离合器压力油低油压 :: <mark class="hl-label red">修改SP41传感器的SP1值</mark><del> 或者 添加[接通延时TON]</del></p>
+</div>
+
+
+
+<p>程序修改:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F01 安全 FB4192 安全-安全区域控制 :: 相关短接点去除</p>
+<p><del>&nbsp;&nbsp;&nbsp;&nbsp;F08 离合器单元 FC159 离合器泵站-故障 :: 程序段16: 故障-离合器压力油低油压 :: 离合器泵站压力低压 -|&#x2F;|- [需要设置SP41的SP1值]</del></p>
+<p><del>&nbsp;&nbsp;&nbsp;&nbsp;F08 离合器单元 FC159 离合器泵站-故障 :: 程序段18: 故障-离合器阀组压力不正常 :: 离合器压力 断</del></p>
+<p><del>&nbsp;&nbsp;&nbsp;&nbsp;F03 润滑单元 FC26 润滑单元-间歇润滑 :: 程序段2: 平衡器间歇润滑 :: 平衡器润滑阀强制</del></p>
+<p>单次模式开动压机:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F06 滑块单元 FC118 滑块-运动联锁 :: 程序段2: 行程无紧急停止 :: 完成(上模夹紧器前进控制) 短</p>
+<p><del>&nbsp;&nbsp;&nbsp;&nbsp;F02 压机单元 FC12 压机单元-模式 :: 程序段3: 单机单次模式 :: 自动模式后增加功能旁路%M100.3</del></p>
+<p>具体流程[根据实际情况校准停上死点]:</p>
+<p>1&gt; 微调开润滑、离合器、主电机(压机微调在上死点位置)</p>
+<p>2&gt; SPM8.0, 开单次(配合离合器厂家)</p>
+<p>3&gt; 根据实际情况Y3增加关断延时TOF[一般30ms]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F10 行程单元 FC198 行程-离合器阀组 :: 程序段3: 离合器安全阀继电器KA155</p>
+<p>添加位置<mark class="hl-label blue">一般为定量阀Y3之前</mark>TOF延时断30ms, 具体加哪个阀根据离合器厂家决定</p>
+<details class="toggle" ><summary class="toggle-button" style="">Y3_TOF</summary><div class="toggle-content"><div class="gallery-container" data-type="data" data-button="" data-limit="10" data-first="10">
+    <div class="gallery-items">[{"url":"./1-1.jpg","alt":"","title":""}]</div>
+  </div>
+</div></details>
+
+
+
+<p>4&gt; SPM10.0 &#x2F; SPM12.0 &#x2F; SPM14.0 &#x2F; SPM16.0 &#x2F; SPM18.0 压机角度&#x2F;制动角度需稳定, 90~180°范围急停一次</p>
+<p><del>@&#x2F;&#x2F; 连续空运行</del></p>
+<p>5&gt; 微调SPM3.0开至下死点, 关主电机、离合器电机、润滑电机</p>
+<p>&#x2F;&#x2F; 主电机启动按钮测试刹车阀动作(直接按, 不开润滑、离合)</p>
+<p>6&gt; 强制Y1、Y2阀得电(根据实际需求强制)</p>
+<p>7&gt; 单开离合器泵站运行</p>
+<p>8&gt; 关离合器泵站, 取消Y1、Y2强制</p>
+<p>9&gt; 离合器泵站油压设定:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F08 离合器单元 FC141 离合器泵站-模拟量处理 :: 程序段7: 离合器泵站压力油-油压</p>
+<h3 id="寸动-单次-连续"><a href="#寸动-单次-连续" class="headerlink" title="寸动&#x2F;单次&#x2F;连续"></a>寸动&#x2F;单次&#x2F;连续</h3><div class="note danger flat"><p>开始前所有短接点尽可能去除!!!</p>
+</div>
+
+
+
+<p>1&gt; 准备条件:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;移动按钮站正常, 安全短接点去除并测试相关功能正常[急停按钮&#x2F;安全栓&#x2F;前后光栅]</p>
+<p>2&gt; 程序修改:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F06 滑块单元 FC118 滑块-运动联锁 :: 程序段2: 行程无紧急停止 :: 完成(上模夹紧器前进控制) -| |-</p>
+<h3 id="吨位标定"><a href="#吨位标定" class="headerlink" title="吨位标定"></a>吨位标定</h3><div class="note danger flat"><p>务必拆模块确认位置!!!</p>
+</div>
+
+
+
+<div class="note info flat"><p>首台Anybus模块组态:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;注意型号对应: PN-G2-RS232&#x2F;385 <del>(PN-RS232&#x2F;485)</del></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;I地址, Q地址参照原组态值</p>
+</div>
+
+
+
+<p>RS-232通讯异常[SADCMGR正常状态下红&#x2F;绿交替闪烁]:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;组态完成后注意[Length+Status_1]属性 -&gt; 模块参数:: Baudrate 19.2K &#x2F; Interval_of_Send 400ms<br>RS-485&#x2F;422通讯异常:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;排除线缆问题, SCM吨位仪可能存在故障[更换测试];</p>
+<p>标定时吨位显示数据异常：</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;注意旋变角度与压机角度变化方向一致, 若不一致交换黑&#x2F;白和白&#x2F;红线位置</p>
+<p>程序修改:</p>
+<p>1&gt; 断吨位报警</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F02 压机单元 FC19 压机单元-故障 :: 程序段87: 故障-压机吨位异常 -|&#x2F;|-</p>
+<p>2&gt; 微调模式下显示吨位[默认不显示]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;F02 压机单元 FC11 压机单元-吨位模块采集 :: 程序段1: 吨位监控使能 模式-| |-</p>
+<p>3&gt; 检查模块是否正常(位置顺序&#x2F;接线)</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;信号线电阻: [红白 &#x2F; 黑绿 ~350] &#x2F; [其余 ~260]</p>
+<p>标定流程:</p>
+<p>1&gt; 位置确认:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;模块零点调零, 依次松开紧固吨位模块螺栓, 测量零点变化最大的(有变化)对应拆开的模块, 然后根据对应位置线序调整 [一般模块顺序: 左前SPP224&#x2F;左后SPP225&#x2F;右前SPP226&#x2F;右后SPP227, 具体根据图纸确定]</p>
+<p>2&gt;设置初始增益值0.0800</p>
+<p>3&gt; 调整滑块高度, 使吨位仪示数在总吨位的50%[利用单次进行, 可微调模式确认初始高度], 例如压机吨位1300T, 则单个吨位仪示数在1300 &#x2F; 2 &#x2F; 4 &#x3D; 162.5T左右(A4纸, 吨位仪四位置吨位尽量一致, 屏幕显示原则相差不大)</p>
+<p>需更改增益 &#x3D; (吨位仪示数 &#x2F; HMI屏显示数) * HMI原增益值</p>
+<div class="note info flat"><p>若四个位置示数异常, 注意继电器KA15正常工作!!![非P1]</p>
+</div>
+
+
+
+<p>4&gt; 每次降低滑块高度~0.5mm, 接近满载荷时按比例下降高度[约110%吨位机械卸荷, &lt;100%吨位不卸荷]</p>
+<p>最终记录: 卸荷、未卸荷值及平衡器风压、气动泵压力、背压值</p>
+<h3 id="同步控制-整线联调"><a href="#同步控制-整线联调" class="headerlink" title="同步控制&#x2F;整线联调"></a>同步控制&#x2F;整线联调</h3><div class="note danger flat"><p>故障-自动化与同步控制器D445-通讯故障</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;SIMOTION SCOUT：B_Control -&gt; tmrLMRobxLife: 100ms</p>
+<details class="toggle" ><summary class="toggle-button" style="">LifeBit</summary><div class="toggle-content"><div class="gallery-container" data-type="data" data-button="" data-limit="10" data-first="10">
+    <div class="gallery-items">[{"url":"./2-1.jpg","alt":"","title":""}]</div>
+  </div>
+</div></details>
+</div>
+
+
+
+<h4 id="安全信号"><a href="#安全信号" class="headerlink" title="安全信号"></a>安全信号</h4><p>对信号</p>
+<h4 id="D445"><a href="#D445" class="headerlink" title="D445"></a>D445</h4><p>参照: </p>
+<h4 id="TF"><a href="#TF" class="headerlink" title="**TF"></a>**TF</h4><p>参照……</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wxy2582e.github.io/">@空杯子要加冰</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wxy2582e.github.io/2023/07/13/press/">https://wxy2582e.github.io/2023/07/13/press/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/press/">press</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>Sponsor</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat.jpg" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related  no-desc" href="/2021/08/26/hexo-butterfly/" title="hexo-butterfly 主题使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">hexo-butterfly 主题使用</div></div></div></a><a class="pagination-related  no-desc" href="/2023/07/13/s120/" title="S120变频器(主电机)优化流程(SIMOTION SCOUT)"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">S120变频器(主电机)优化流程(SIMOTION SCOUT)</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">@空杯子要加冰</div><div class="author-info-description">FSE</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">13</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/wxy2582e/"><i class="fab fa-github"></i><span>oi~</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/wxy2582e" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:lyu891330971@hotmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Hi, this is my Blog!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E5%A4%87%E4%B8%8A%E7%94%B5"><span class="toc-number">1.</span> <span class="toc-text">设备上电</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E8%AF%95"><span class="toc-number">2.</span> <span class="toc-text">调试</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A8%8B%E5%BA%8F%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.1.</span> <span class="toc-text">程序下载</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#PLC"><span class="toc-number">2.1.1.</span> <span class="toc-text">PLC</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#HMI"><span class="toc-number">2.1.2.</span> <span class="toc-text">HMI</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%86%E7%AB%99%E6%A8%A1%E5%9D%97%E9%85%8D%E7%AB%99"><span class="toc-number">2.1.3.</span> <span class="toc-text">分站模块配站</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A7%E5%88%B6%E5%AD%97%E5%8D%95%E6%9C%BA"><span class="toc-number">2.2.</span> <span class="toc-text">控制字单机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%80%E7%BB%84%E5%AF%B9%E4%BF%A1%E5%8F%B7"><span class="toc-number">2.3.</span> <span class="toc-text">阀组对信号</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%86%E5%A4%87"><span class="toc-number">2.3.1.</span> <span class="toc-text">准备</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%98%80%E7%BB%84-%E4%BB%A5%E5%8F%98%E9%87%8F%E8%A1%A8%E4%B8%BA%E4%BE%9D%E6%8D%AE"><span class="toc-number">2.3.2.</span> <span class="toc-text">阀组[以变量表为依据!!!]</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#IO-Bed"><span class="toc-number">2.3.2.1.</span> <span class="toc-text">IO_Bed</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#IO-MCP-IO-CRN"><span class="toc-number">2.3.2.2.</span> <span class="toc-text">IO_MCP &#x2F; IO_CRN</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BB%E7%94%B5%E6%9C%BA%E4%BC%98%E5%8C%96"><span class="toc-number">2.4.</span> <span class="toc-text">主电机优化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BB%91%E5%9D%97%E9%94%81%E7%B4%A7%E5%99%A8"><span class="toc-number">2.5.</span> <span class="toc-text">滑块锁紧器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B6%A6%E6%BB%91%E7%94%B5%E6%9C%BA-%E7%A6%BB%E5%90%88%E5%99%A8%E7%94%B5%E6%9C%BA-%E4%B8%BB%E7%94%B5%E6%9C%BA"><span class="toc-number">2.6.</span> <span class="toc-text">润滑电机&#x2F;离合器电机&#x2F;主电机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E5%8D%87%E9%97%A8-END"><span class="toc-number">2.7.</span> <span class="toc-text">提升门 - END</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%93%E5%BC%80"><span class="toc-number">2.7.1.</span> <span class="toc-text">打开:</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%B3%E9%97%AD"><span class="toc-number">2.7.2.</span> <span class="toc-text">关闭:</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B7%A5%E4%BD%9C%E5%8F%B0"><span class="toc-number">2.8.</span> <span class="toc-text">工作台</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%B9%E7%B4%A7%E6%B3%B5%E7%AB%99%E7%94%B5%E6%9C%BA"><span class="toc-number">2.8.1.</span> <span class="toc-text">夹紧泵站电机</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80-%E5%BC%BA%E5%88%B6%E6%B3%B5%E7%AB%99%E7%94%B5%E6%9C%BA%E6%8E%A5%E8%A7%A6%E5%99%A8"><span class="toc-number">2.8.1.1.</span> <span class="toc-text">方式一: 强制泵站电机接触器</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C"><span class="toc-number">2.8.1.2.</span> <span class="toc-text">方式二:</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%94%BE%E6%9D%BE-%E9%A1%B6%E8%B5%B7-%E8%90%BD%E4%B8%8B-%E5%A4%B9%E7%B4%A7"><span class="toc-number">2.8.2.</span> <span class="toc-text">放松&#x2F;顶起&#x2F;落下&#x2F;夹紧</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%BC%80%E8%BF%9B-%E5%BC%80%E5%87%BA"><span class="toc-number">2.8.3.</span> <span class="toc-text">开进&#x2F;开出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A8%A1%E5%85%B7%E8%AF%86%E5%88%AB-%E6%B0%94%E6%BA%90%E9%98%80"><span class="toc-number">2.8.4.</span> <span class="toc-text">模具识别&#x2F;气源阀</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%A8%A1%E5%85%B7%E8%AF%86%E5%88%AB"><span class="toc-number">2.8.4.1.</span> <span class="toc-text">模具识别</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%B0%94%E6%BA%90%E9%98%80"><span class="toc-number">2.8.4.2.</span> <span class="toc-text">气源阀</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BA%9F%E6%96%99%E9%97%A8"><span class="toc-number">2.9.</span> <span class="toc-text">废料门</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BB%91%E5%9D%97"><span class="toc-number">2.10.</span> <span class="toc-text">滑块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%89%E4%BC%B8%E5%9E%AB"><span class="toc-number">2.11.</span> <span class="toc-text">拉伸垫</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%BA%E6%A2%B0%E5%87%B8%E8%BD%AE"><span class="toc-number">2.12.</span> <span class="toc-text">机械凸轮</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A6%BB%E5%90%88%E5%99%A8%E6%A0%87%E5%AE%9A"><span class="toc-number">2.13.</span> <span class="toc-text">离合器标定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B8%E5%8A%A8-%E5%8D%95%E6%AC%A1-%E8%BF%9E%E7%BB%AD"><span class="toc-number">2.14.</span> <span class="toc-text">寸动&#x2F;单次&#x2F;连续</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%A8%E4%BD%8D%E6%A0%87%E5%AE%9A"><span class="toc-number">2.15.</span> <span class="toc-text">吨位标定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8C%E6%AD%A5%E6%8E%A7%E5%88%B6-%E6%95%B4%E7%BA%BF%E8%81%94%E8%B0%83"><span class="toc-number">2.16.</span> <span class="toc-text">同步控制&#x2F;整线联调</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%89%E5%85%A8%E4%BF%A1%E5%8F%B7"><span class="toc-number">2.16.1.</span> <span class="toc-text">安全信号</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#D445"><span class="toc-number">2.16.2.</span> <span class="toc-text">D445</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#TF"><span class="toc-number">2.16.3.</span> <span class="toc-text">**TF</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/qt/" title="QT">QT</a><time datetime="2026-02-12T15:31:31.000Z" title="Created 2026-02-12 23:31:31">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/24/archlinux/" title="Archlinux">Archlinux</a><time datetime="2025-08-24T11:03:09.000Z" title="Created 2025-08-24 19:03:09">2025-08-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/04/08/d445/" title="D445调试流程(1300T)">D445调试流程(1300T)</a><time datetime="2025-04-08T11:00:00.000Z" title="Created 2025-04-08 19:00:00">2025-04-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footer_img.jpg);"><div id="footer-wrap"><div class="copyright">&copy;2019 - 2026 By @空杯子要加冰</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.3.5</a></div><div class="footer_custom_text"><div> Hi, <a href="https://wxy2582e.github.io/" target="_blank">兮沐 </a>! </div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="Toggle Between Traditional and Simplified Chinese">简</button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="9722010827" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-theme="#F0FFFF" data-order="random"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => fn())
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      true 
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

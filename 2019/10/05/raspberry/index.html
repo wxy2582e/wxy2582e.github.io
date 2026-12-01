@@ -1,0 +1,372 @@
+<!DOCTYPE html><html class="hide-aside" lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>利用树莓派(Raspberry Z2W)搭建博客平台[WordPress/Typecho] | 愔辭</title><meta name="author" content="@空杯子要加冰"><meta name="copyright" content="@空杯子要加冰"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="环境搭建RPIOS系统烧录RASPBERRY OS镜像官网下载: https:&#x2F;&#x2F;downloads.raspberrypi.org&#x2F; 示例 RASPIOS 文件获取: 2025-05-13-raspios-bookworm-armhf-lite.img.xz | 2025-05-13 01:36 | 493M | 官方烧录工具获取: Raspberry Pi Imager 烧录参数配置: 用户名">
+<meta property="og:type" content="article">
+<meta property="og:title" content="利用树莓派(Raspberry Z2W)搭建博客平台[WordPress&#x2F;Typecho]">
+<meta property="og:url" content="https://wxy2582e.github.io/2019/10/05/raspberry/index.html">
+<meta property="og:site_name" content="愔辭">
+<meta property="og:description" content="环境搭建RPIOS系统烧录RASPBERRY OS镜像官网下载: https:&#x2F;&#x2F;downloads.raspberrypi.org&#x2F; 示例 RASPIOS 文件获取: 2025-05-13-raspios-bookworm-armhf-lite.img.xz | 2025-05-13 01:36 | 493M | 官方烧录工具获取: Raspberry Pi Imager 烧录参数配置: 用户名">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wxy2582e.github.io/img/avatar.png">
+<meta property="article:published_time" content="2019-10-05T12:41:03.000Z">
+<meta property="article:modified_time" content="2025-09-02T05:10:04.000Z">
+<meta property="article:author" content="@空杯子要加冰">
+<meta property="article:tag" content="raspberry">
+<meta property="article:tag" content="rpios">
+<meta property="article:tag" content="typecho">
+<meta property="article:tag" content="wordpress">
+<meta property="article:tag" content="z2w">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wxy2582e.github.io/img/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "利用树莓派(Raspberry Z2W)搭建博客平台[WordPress/Typecho]",
+  "url": "https://wxy2582e.github.io/2019/10/05/raspberry/",
+  "image": "https://wxy2582e.github.io/img/avatar.png",
+  "datePublished": "2019-10-05T12:41:03.000Z",
+  "dateModified": "2025-09-02T05:10:04.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "@空杯子要加冰",
+      "url": "https://wxy2582e.github.io/"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://wxy2582e.github.io/2019/10/05/raspberry/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":152,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":52,"languages":{"author":"Author: @空杯子要加冰","link":"Link: ","source":"Source: 愔辭","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"top-center"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: true,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '利用树莓派(Raspberry Z2W)搭建博客平台[WordPress/Typecho]',
+  isHighlightShrink: true,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">Loading...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load', preloader.endLoading)
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="web_bg" style="background-image: url(/img/background.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">13</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> HOME</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> ARCHIVES</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> TAGS</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> CATEGORIES</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> WALLPAPER</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> LINK</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-regular fa-address-card"></i><span> ABOUT</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/default_top_img.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">愔辭</span></a><a class="nav-page-title" href="/"><span class="site-name">利用树莓派(Raspberry Z2W)搭建博客平台[WordPress/Typecho]</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> HOME</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> ARCHIVES</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> TAGS</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> CATEGORIES</span></a></div><div class="menus_item"><span class="site-page group hide"><i class="fa-fw fas fa-list"></i><span> List</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/gallery/"><i class="fa-fw fas fa-images"></i><span> WALLPAPER</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> LINK</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-regular fa-address-card"></i><span> ABOUT</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">利用树莓派(Raspberry Z2W)搭建博客平台[WordPress/Typecho]</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2019-10-05T12:41:03.000Z" title="Created 2019-10-05 20:41:03">2019-10-05</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2025-09-02T05:10:04.000Z" title="Updated 2025-09-02 13:10:04">2025-09-02</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/board/">board</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/board/raspberry/">raspberry</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;It has been&quot;,&quot;messageNext&quot;:&quot;days since the last update, the content of the article may be outdated.&quot;,&quot;postUpdate&quot;:&quot;2025-09-02 13:10:04&quot;}" hidden></div><h2 id="环境搭建"><a href="#环境搭建" class="headerlink" title="环境搭建"></a>环境搭建</h2><h3 id="RPIOS系统烧录"><a href="#RPIOS系统烧录" class="headerlink" title="RPIOS系统烧录"></a>RPIOS系统烧录</h3><p>RASPBERRY OS镜像官网下载: <a target="_blank" rel="noopener" href="https://downloads.raspberrypi.org/">https://downloads.raspberrypi.org/</a></p>
+<p>示例 RASPIOS 文件获取: <a target="_blank" rel="noopener" href="https://downloads.raspberrypi.org/raspios_lite_armhf/images/raspios_lite_armhf-2025-05-13/2025-05-13-raspios-bookworm-armhf-lite.img.xz">2025-05-13-raspios-bookworm-armhf-lite.img.xz</a> | 2025-05-13 01:36 | 493M |</p>
+<p>官方烧录工具获取: <a target="_blank" rel="noopener" href="https://downloads.raspberrypi.org/imager/imager_latest.exe">Raspberry Pi Imager</a></p>
+<p>烧录参数配置: 用户名[<strong>iu</strong>], 密码[*]以及WIFI参数[ssid: <strong>MIX4_OST</strong>, passward: *], 设备名称[<strong>rpi-zw</strong>]</p>
+<p>打开 <code>Terminal</code>, 利用 <code>ssh</code> 访问树莓派: <code>ssh iu@rpi-zw.local</code></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">// Host key verification failed.</span><br><span class="line">$ ssh-keygen -R &lt;ip&gt;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">Microsoft Windows [Version 10.0.26200.5761]</span><br><span class="line">(c) Microsoft Corporation. All rights reserved.</span><br><span class="line"></span><br><span class="line">C:\Users\iu&gt;ssh iu@rpi-zw.local</span><br><span class="line">iu@rpi-zw.local&#x27;s password:</span><br><span class="line">Linux rpi-zw 6.12.25+rpt-rpi-v6 #1 Raspbian 1:6.12.25-1+rpt1 (2025-04-30) armv6l</span><br><span class="line"></span><br><span class="line">The programs included with the Debian GNU/Linux system are free software;</span><br><span class="line">the exact distribution terms for each program are described in the</span><br><span class="line">individual files in /usr/share/doc/*/copyright.</span><br><span class="line"></span><br><span class="line">Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent</span><br><span class="line">permitted by applicable law.</span><br><span class="line">Last login: Tue Aug 26 00:05:07 2025 from 2408:894c:11:dc0:41f5:89cc:6845:684a</span><br><span class="line">iu@rpi-zw:~ $</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h3 id="软件更新"><a href="#软件更新" class="headerlink" title="软件更新"></a>软件更新</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y</span><br><span class="line"></span><br><span class="line"><span class="comment"># 系统更新</span></span><br><span class="line">$ lsb_release -a</span><br><span class="line">$ <span class="built_in">sudo</span> sed -i <span class="string">&#x27;s/bookworm/trixie/g&#x27;</span> /etc/apt/sources.list</span><br><span class="line">$ <span class="built_in">sudo</span> sed -i <span class="string">&#x27;s/bookworm/trixie/g&#x27;</span> /etc/apt/sources.list.d/raspi.list</span><br><span class="line">$ <span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y &amp;&amp; <span class="built_in">sudo</span> apt full-upgrade -y</span><br><span class="line">$ <span class="built_in">sudo</span> reboot</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<p>更新启动文件及固件</p>
+<p>sudo rpi-update</p>
+<p>sudo reboot</p>
+<p>回退</p>
+<p>sudo apt update</p>
+<p>sudo apt install –reinstall raspi-firmware</p>
+<h4 id="To-Debian13"><a href="#To-Debian13" class="headerlink" title="To Debian13"></a>To Debian13</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># https://zhuanlan.zhihu.com/p/1938268242431964570</span></span><br><span class="line"></span><br><span class="line">$ <span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade -y &amp;&amp; <span class="built_in">sudo</span> apt full-upgrade -y</span><br><span class="line"><span class="comment"># 清理残留软件包</span></span><br><span class="line">$ <span class="built_in">sudo</span> apt --purge autoremove -y</span><br><span class="line">$ <span class="built_in">sudo</span> reboot</span><br><span class="line"><span class="comment"># cat /etc/debian_version</span></span><br><span class="line"><span class="comment"># 12.11</span></span><br><span class="line"></span><br><span class="line">$ <span class="built_in">sudo</span> apt list <span class="string">&#x27;?narrow(?installed, ?not(?origin(Debian)))&#x27;</span></span><br><span class="line">$ <span class="built_in">sudo</span> apt-mark showhold</span><br><span class="line"><span class="comment"># $ sudo apt-mark unhold &lt;软件包名称&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># backup</span></span><br><span class="line">$ <span class="built_in">mkdir</span> ~/tmp</span><br><span class="line">$ <span class="built_in">cp</span> /etc/apt/sources.list ~/tmp</span><br><span class="line">$ <span class="built_in">cp</span> -r /etc/apt/sources.list.d/ ~/tmp</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">sudo</span> sed -i <span class="string">&#x27;s/bookworm/trixie/g&#x27;</span> /etc/apt/sources.list</span><br><span class="line">$ <span class="built_in">sudo</span> sed -i <span class="string">&#x27;s/bookworm/trixie/g&#x27;</span> /etc/apt/sources.list.d/raspi.list</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt upgrade --without-new-pkgs -y &amp;&amp; <span class="built_in">sudo</span> apt full-upgrade -y</span><br><span class="line">$ <span class="built_in">sudo</span> reboot</span><br><span class="line"></span><br><span class="line">$ <span class="built_in">cat</span> /etc/debian_version</span><br><span class="line"><span class="comment"># 13.0</span></span><br><span class="line">$ <span class="built_in">sudo</span> apt --purge autoremove -y</span><br><span class="line">$ <span class="built_in">sudo</span> apt autoclean</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="更换源"><a href="#更换源" class="headerlink" title="更换源"></a><a target="_blank" rel="noopener" href="https://mirrors.tuna.tsinghua.edu.cn/help/raspberrypi/"><del>更换源</del></a></h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">uname</span> -m</span><br></pre></td></tr></table></figure>
+
+
+
+<p>1.编辑 <code>/etc/apt/sources.list.d/raspi.list</code> 文件</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ deb https://mirrors.tuna.tsinghua.edu.cn/raspberrypi/ trixie main</span><br></pre></td></tr></table></figure>
+
+
+
+<p>2.编辑 <code>/etc/apt/sources.list</code> 文件</p>
+<p>armv7l</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">deb https://mirrors.tuna.tsinghua.edu.cn/raspbian/raspbian/ trixie main non-free contrib rpi</span><br><span class="line">deb-src https://mirrors.tuna.tsinghua.edu.cn/raspbian/raspbian/ trixie main non-free contrib rpi</span><br><span class="line"></span><br><span class="line"><span class="comment"># deb [arch=arm64] https://mirrors.tuna.tsinghua.edu.cn/raspbian/multiarch/ trixie main</span></span><br></pre></td></tr></table></figure>
+
+<p>aarch64</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 默认注释了源码镜像以提高 apt update 速度，如有需要可自行取消注释</span></span><br><span class="line">deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main contrib non-free non-free-firmware</span><br><span class="line">deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie main contrib non-free non-free-firmware</span><br><span class="line"></span><br><span class="line">deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main contrib non-free non-free-firmware</span><br><span class="line">deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-updates main contrib non-free non-free-firmware</span><br><span class="line"></span><br><span class="line">deb https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-backports main contrib non-free non-free-firmware</span><br><span class="line">deb-src https://mirrors.tuna.tsinghua.edu.cn/debian/ trixie-backports main contrib non-free non-free-firmware</span><br><span class="line"></span><br><span class="line"><span class="comment"># 以下安全更新软件源包含了官方源与镜像站配置，如有需要可自行修改注释切换</span></span><br><span class="line">deb https://mirrors.tuna.tsinghua.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware</span><br><span class="line">deb-src https://mirrors.tuna.tsinghua.edu.cn/debian-security trixie-security main contrib non-free non-free-firmware</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="必要软件安装"><a href="#必要软件安装" class="headerlink" title="必要软件安装"></a>必要软件安装</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> apt install git vim zsh -y</span><br><span class="line"></span><br><span class="line"><span class="comment"># zsh</span></span><br><span class="line">$ git <span class="built_in">clone</span> https://github.com/ohmyzsh/ohmyzsh.git .ohmyzsh</span><br><span class="line">$ .ohmyzsh/tools/install.sh</span><br><span class="line"></span><br><span class="line">// gitee</span><br><span class="line">$ sh -c <span class="string">&quot;<span class="subst">$(curl -fsSL https://gitee.com/pocmon/ohmyzsh/raw/master/tools/install.sh)</span>&quot;</span></span><br><span class="line">$ git <span class="built_in">clone</span> https://gitee.com/asddfdf/zsh-syntax-highlighting.git <span class="variable">$&#123;ZSH_CUSTOM:-~/.oh-my-zsh/custom&#125;</span>/plugins/zsh-syntax-highlighting</span><br><span class="line">$ git <span class="built_in">clone</span> https://gitee.com/chenweizhen/zsh-autosuggestions.git <span class="variable">$&#123;ZSH_CUSTOM:-~/.oh-my-zsh/custom&#125;</span>/plugins/zsh-autosuggestions</span><br></pre></td></tr></table></figure>
+
+<hr>
+
+<h2 id="LNMP配置"><a href="#LNMP配置" class="headerlink" title="LNMP配置"></a>LNMP配置</h2><h3 id="nginx"><a href="#nginx" class="headerlink" title="nginx"></a>nginx</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> apt install nginx -y</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="mariadb"><a href="#mariadb" class="headerlink" title="mariadb"></a>mariadb</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> apt install mariadb-server -y</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>数据库<code>mysql</code>初始化配置</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 初始化</span></span><br><span class="line"><span class="comment"># $ sudo mysql_secure_installation	# &lt;= Debian 12.11</span></span><br><span class="line">$ <span class="built_in">sudo</span> mariadb-secure-installation	<span class="comment"># &gt;= Debian 13</span></span><br><span class="line">	Enter current password <span class="keyword">for</span> root (enter <span class="keyword">for</span> none): </span><br><span class="line">	Switch to unix_socket authentication [Y/n] n</span><br><span class="line">	Change the root password? [Y/n] n</span><br><span class="line">	Remove anonymous <span class="built_in">users</span>? [Y/n] y</span><br><span class="line">	Disallow root login remotely? [Y/n] n</span><br><span class="line">	Remove <span class="built_in">test</span> database and access to it? [Y/n] y</span><br><span class="line">	Reload privilege tables now? [Y/n] y</span><br><span class="line"></span><br><span class="line"><span class="comment"># 设置密码</span></span><br><span class="line">$ <span class="built_in">sudo</span> mysql -uroot</span><br><span class="line">	<span class="built_in">set</span> password <span class="keyword">for</span> root@localhost = password(<span class="string">&#x27;********&#x27;</span>);	<span class="comment"># 设置数据库密码</span></span><br><span class="line">	flush privileges;</span><br><span class="line">	<span class="built_in">exit</span>;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="php"><a href="#php" class="headerlink" title="php"></a>php</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> apt install php8.4-fpm -y</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p><code>php.ini</code> 文件配置:</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># sudo cp /etc/php/8.4/fpm/php.ini /etc/php/8.4/fpm/php.ini.bak</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 编辑 /etc/php/8.4/fpm/php.ini</span></span><br><span class="line">;cgi.fix_pathinfo=<span class="number">1</span> -&gt; cgi.fix_pathinfo=<span class="number">0</span></span><br><span class="line">date.timezone = <span class="string">&quot;Asia/Shanghai&quot;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p> <code>default</code> 文件编辑(<del>git获取<a target="_blank" rel="noopener" href="https://github.com/ini105/raspberry.git">https://github.com/ini105/raspberry.git</a></del>)：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> <span class="built_in">cp</span> /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<p>※ <code>default</code> 文件内容 –&gt;</p>
+<figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">server</span> &#123;</span><br><span class="line">    </span><br><span class="line">	<span class="attribute">listen</span> <span class="number">80</span>;</span><br><span class="line">	<span class="attribute">listen</span> [::]:<span class="number">80</span>;</span><br><span class="line">	<span class="attribute">server_name</span> localhost;</span><br><span class="line">	</span><br><span class="line">	<span class="attribute">root</span> /var/www/html;</span><br><span class="line">	<span class="attribute">index</span> index.php index.nginx-debian.html index.html index.htm;</span><br><span class="line"></span><br><span class="line">	<span class="section">location</span> / &#123;</span><br><span class="line">        </span><br><span class="line">		<span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ /index.php?<span class="variable">$args</span>;</span><br><span class="line">	&#125;</span><br><span class="line">    </span><br><span class="line">	<span class="section">location</span> <span class="regexp">~ \.php$</span> &#123;</span><br><span class="line">        </span><br><span class="line">		<span class="attribute">try_files</span> <span class="variable">$uri</span> = <span class="number">400</span>;</span><br><span class="line">		<span class="attribute">fastcgi_pass</span> unix:/run/php/php8.2-fpm.sock;</span><br><span class="line">		<span class="attribute">fastcgi_param</span> SCRIPT_FILENAME <span class="variable">$document_root</span><span class="variable">$fastcgi_script_name</span>;</span><br><span class="line">		<span class="attribute">include</span> fastcgi_params;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="section">location</span> = /favicon.ico &#123;</span><br><span class="line">        </span><br><span class="line">        <span class="attribute">access_log</span> <span class="literal">off</span>;</span><br><span class="line">        <span class="attribute">log_not_found</span> <span class="literal">off</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">	<span class="section">location</span> /phpmyadmin &#123;</span><br><span class="line">        </span><br><span class="line">		<span class="attribute">root</span> /var/www/html;</span><br><span class="line">		<span class="attribute">index</span> index.php index.html index.htm;</span><br><span class="line"></span><br><span class="line">		<span class="section">location</span> ~^/phpmyadmin/(.+\.php)$ &#123;</span><br><span class="line">            </span><br><span class="line">			<span class="attribute">try_files</span> <span class="variable">$uri</span> = <span class="number">404</span>;</span><br><span class="line">			<span class="attribute">root</span> /var/www/html;</span><br><span class="line">			<span class="attribute">fastcgi_pass</span> unix:/run/php/php8.2-fpm.sock;</span><br><span class="line">			<span class="attribute">fastcgi_index</span> index.php;</span><br><span class="line">			<span class="attribute">fastcgi_param</span> SCRIPT_FILENAME <span class="variable">$document_root</span><span class="variable">$fastcgi_script_name</span>;</span><br><span class="line">			<span class="attribute">include</span> fastcgi_params;</span><br><span class="line">		&#125;</span><br><span class="line"></span><br><span class="line">		<span class="section">location</span> ~*^/phpmyadmin/(.+\.(jpg|jpeg|gif|css|png|js|ico|html|xml|txt))$ &#123;</span><br><span class="line">            </span><br><span class="line">			<span class="attribute">root</span> /var/www/html;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line"></span><br><span class="line">	<span class="section">location</span> /phpMyAdmin &#123;</span><br><span class="line">        </span><br><span class="line">		<span class="attribute">rewrite</span><span class="regexp"> ^/*</span> /phpmyadmin <span class="literal">last</span>;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="网站目录-var-www-权限设置"><a href="#网站目录-var-www-权限设置" class="headerlink" title="网站目录(&#x2F;var&#x2F;www&#x2F;)权限设置"></a>网站目录(&#x2F;var&#x2F;www&#x2F;)权限设置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> <span class="built_in">chmod</span> 755 -R /var/www</span><br><span class="line">$ <span class="built_in">sudo</span> <span class="built_in">chown</span> -R iu /var/www/*</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="Nginx-PHP-服务重载"><a href="#Nginx-PHP-服务重载" class="headerlink" title="Nginx &#x2F; PHP 服务重载"></a>Nginx &#x2F; PHP 服务重载</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ <span class="built_in">sudo</span> service nginx reload</span><br><span class="line">$ <span class="built_in">sudo</span> service php8.2-fpm reload</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="页面访问"><a href="#页面访问" class="headerlink" title="页面访问"></a>页面访问</h3><p><code>/var/www/html</code> 目录下创建 <code>phpinfo.php</code> 文件, 内容如下:</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"></span><br><span class="line">	<span class="title function_ invoke__">phpinfo</span>();</span><br><span class="line"></span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>通过浏览器访问 <code>rpi-z2w.local/phpinfo.php</code> 验证</p>
+<hr>
+
+
+<h3 id="※-phpMyAdmin"><a href="#※-phpMyAdmin" class="headerlink" title="※ phpMyAdmin"></a>※ <a target="_blank" rel="noopener" href="https://www.phpmyadmin.net/downloads/">phpMyAdmin</a></h3><p>获取<code>phpMyAdmin-5.2.2-all-languages.zip</code>文件并解压至 <code>/var/www/html/phpmyadmin/</code>:</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 获取源文件[根据官网获取最新版]</span></span><br><span class="line">$ wget https://files.phpmyadmin.net/phpMyAdmin/5.2.2/phpMyAdmin-5.2.2-all-languages.zip</span><br><span class="line"><span class="comment"># 解压</span></span><br><span class="line">$ unzip phpMyAdmin-5.2.2-all-languages.zip /var/www/html/</span><br><span class="line"><span class="comment"># 创建tmp目录</span></span><br><span class="line">$ <span class="built_in">cd</span> /var/www/html/phpmyadmin &amp;&amp; <span class="built_in">mkdir</span> tmp &amp;&amp; <span class="built_in">chmod</span> 757 tmp/</span><br><span class="line"><span class="comment"># 配置文件</span></span><br><span class="line">$ <span class="built_in">cp</span> config.sample.inc.php config.inc.php</span><br><span class="line">// cookie encryption</span><br><span class="line">// <span class="variable">$cfg</span>[<span class="string">&#x27;blowfish_secret&#x27;</span>] = <span class="string">&#x27;abcdefghijklmnopqrstuvwxyzabcdef&#x27;</span>;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>浏览器访问 <code>rpi-z2w.local/phpmyadmin</code> 进行相应数据库[wordpress&#x2F;typecho]创建</p>
+<p>相关扩展安装: <code>php8.2-mysql php8.2-mbstring...</code></p>
+<hr>
+
+
+<h2 id="Typecho-配置"><a href="#Typecho-配置" class="headerlink" title="Typecho 配置"></a><a target="_blank" rel="noopener" href="https://typecho.org/">Typecho</a> 配置</h2><h3 id="数据库typecho创建"><a href="#数据库typecho创建" class="headerlink" title="数据库typecho创建"></a>数据库<code>typecho</code>创建</h3><p>利用 <code>phpmyadmin</code> 创建 <code>typecho</code> 数据库</p>
+<h3 id="Typecho-源文件获取"><a href="#Typecho-源文件获取" class="headerlink" title="Typecho 源文件获取"></a><code>Typecho</code> 源文件获取</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ wget https://github.com/typecho/typecho/releases/latest/download/typecho.zip</span><br><span class="line"><span class="comment"># 文件解压至 /var/www/html/ 目录</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="Typecho-初始化配置"><a href="#Typecho-初始化配置" class="headerlink" title="Typecho 初始化配置"></a><code>Typecho</code> 初始化配置</h3><p>浏览器访问 <code>rpi-z2w.local</code>, 根据提示进行网站参数配置</p>
+<hr>
+
+
+
+<h2 id="WordPress-配置"><a href="#WordPress-配置" class="headerlink" title="WordPress 配置"></a><a target="_blank" rel="noopener" href="https://wordpress.com/">WordPress</a> 配置</h2><h3 id="数据库WordPress创建"><a href="#数据库WordPress创建" class="headerlink" title="数据库WordPress创建"></a>数据库<code>WordPress</code>创建</h3><p>利用 <code>phpmyadmin</code> 创建 <code>wordpress</code> 数据库</p>
+<h3 id="WordPress-源文件获取"><a href="#WordPress-源文件获取" class="headerlink" title="WordPress 源文件获取"></a><code>WordPress</code> 源文件获取</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$ wget https://wordpress.org/latest.zip</span><br><span class="line"><span class="comment"># wget https://cn.wordpress.org/latest-zh_CN.zip</span></span><br><span class="line"><span class="comment"># 文件解压至 /var/www/html/ 目录</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+
+
+<h3 id="WordPress-初始化配置"><a href="#WordPress-初始化配置" class="headerlink" title="WordPress 初始化配置"></a><code>WordPress</code> 初始化配置</h3><p>浏览器访问 <code>rpi-z2w.local</code>, 根据提示进行网站参数配置</p>
+<blockquote>
+<p>相关扩展安装: <code>php8.2-curl php8.2-imagick php8.2-zip php8.2-gd php8.2-intl php8.2-xml...</code></p>
+</blockquote>
+<hr>
+
+
+
+<h2 id="pi-dashboard"><a href="#pi-dashboard" class="headerlink" title="pi-dashboard"></a>pi-dashboard</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># /var/www/html 目录下</span></span><br><span class="line">$ git <span class="built_in">clone</span> https://github.com/nxez/pi-dashboard.git</span><br><span class="line"><span class="comment"># 访问: rpi-z2w.local/pi-dashboard</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://wxy2582e.github.io/">@空杯子要加冰</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://wxy2582e.github.io/2019/10/05/raspberry/">https://wxy2582e.github.io/2019/10/05/raspberry/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/raspberry/">raspberry</a><a class="post-meta__tags" href="/tags/z2w/">z2w</a><a class="post-meta__tags" href="/tags/rpios/">rpios</a><a class="post-meta__tags" href="/tags/wordpress/">wordpress</a><a class="post-meta__tags" href="/tags/typecho/">typecho</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>Sponsor</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechat.jpg" target="_blank"><img class="post-qr-code-img" src="/img/wechat.jpg" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related  no-desc" href="/2019/09/16/git/" title="Git"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">Previous</div><div class="info-item-2">Git</div></div></div></a><a class="pagination-related  no-desc" href="/2021/08/26/hexo-butterfly/" title="hexo-butterfly 主题使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">hexo-butterfly 主题使用</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related no-desc" href="/2025/08/24/archlinux/" title="Archlinux"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-08-24</div><div class="info-item-2">Archlinux</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">@空杯子要加冰</div><div class="author-info-description">FSE</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">15</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">25</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">13</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/wxy2582e/"><i class="fab fa-github"></i><span>oi~</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/wxy2582e" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:lyu891330971@hotmail.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Hi, this is my Blog!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA"><span class="toc-number">1.</span> <span class="toc-text">环境搭建</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#RPIOS%E7%B3%BB%E7%BB%9F%E7%83%A7%E5%BD%95"><span class="toc-number">1.1.</span> <span class="toc-text">RPIOS系统烧录</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AF%E4%BB%B6%E6%9B%B4%E6%96%B0"><span class="toc-number">1.2.</span> <span class="toc-text">软件更新</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#To-Debian13"><span class="toc-number">1.2.1.</span> <span class="toc-text">To Debian13</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%B4%E6%8D%A2%E6%BA%90"><span class="toc-number">1.3.</span> <span class="toc-text">更换源</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BF%85%E8%A6%81%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85"><span class="toc-number">1.4.</span> <span class="toc-text">必要软件安装</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#LNMP%E9%85%8D%E7%BD%AE"><span class="toc-number">2.</span> <span class="toc-text">LNMP配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#nginx"><span class="toc-number">2.1.</span> <span class="toc-text">nginx</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#mariadb"><span class="toc-number">2.2.</span> <span class="toc-text">mariadb</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#php"><span class="toc-number">2.3.</span> <span class="toc-text">php</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E7%AB%99%E7%9B%AE%E5%BD%95-var-www-%E6%9D%83%E9%99%90%E8%AE%BE%E7%BD%AE"><span class="toc-number">2.4.</span> <span class="toc-text">网站目录(&#x2F;var&#x2F;www&#x2F;)权限设置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Nginx-PHP-%E6%9C%8D%E5%8A%A1%E9%87%8D%E8%BD%BD"><span class="toc-number">2.5.</span> <span class="toc-text">Nginx &#x2F; PHP 服务重载</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A1%B5%E9%9D%A2%E8%AE%BF%E9%97%AE"><span class="toc-number">2.6.</span> <span class="toc-text">页面访问</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E2%80%BB-phpMyAdmin"><span class="toc-number">2.7.</span> <span class="toc-text">※ phpMyAdmin</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Typecho-%E9%85%8D%E7%BD%AE"><span class="toc-number">3.</span> <span class="toc-text">Typecho 配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93typecho%E5%88%9B%E5%BB%BA"><span class="toc-number">3.1.</span> <span class="toc-text">数据库typecho创建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Typecho-%E6%BA%90%E6%96%87%E4%BB%B6%E8%8E%B7%E5%8F%96"><span class="toc-number">3.2.</span> <span class="toc-text">Typecho 源文件获取</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Typecho-%E5%88%9D%E5%A7%8B%E5%8C%96%E9%85%8D%E7%BD%AE"><span class="toc-number">3.3.</span> <span class="toc-text">Typecho 初始化配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#WordPress-%E9%85%8D%E7%BD%AE"><span class="toc-number">4.</span> <span class="toc-text">WordPress 配置</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93WordPress%E5%88%9B%E5%BB%BA"><span class="toc-number">4.1.</span> <span class="toc-text">数据库WordPress创建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#WordPress-%E6%BA%90%E6%96%87%E4%BB%B6%E8%8E%B7%E5%8F%96"><span class="toc-number">4.2.</span> <span class="toc-text">WordPress 源文件获取</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#WordPress-%E5%88%9D%E5%A7%8B%E5%8C%96%E9%85%8D%E7%BD%AE"><span class="toc-number">4.3.</span> <span class="toc-text">WordPress 初始化配置</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#pi-dashboard"><span class="toc-number">5.</span> <span class="toc-text">pi-dashboard</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/qt/" title="QT">QT</a><time datetime="2026-02-12T15:31:31.000Z" title="Created 2026-02-12 23:31:31">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/08/24/archlinux/" title="Archlinux">Archlinux</a><time datetime="2025-08-24T11:03:09.000Z" title="Created 2025-08-24 19:03:09">2025-08-24</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/04/08/d445/" title="D445调试流程(1300T)">D445调试流程(1300T)</a><time datetime="2025-04-08T11:00:00.000Z" title="Created 2025-04-08 19:00:00">2025-04-08</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footer_img.jpg);"><div id="footer-wrap"><div class="copyright">&copy;2019 - 2026 By @空杯子要加冰</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.3.5</a></div><div class="footer_custom_text"><div> Hi, <a href="https://wxy2582e.github.io/" target="_blank">兮沐 </a>! </div></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="Toggle Between Traditional and Simplified Chinese">简</button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="9722010827" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-theme="#F0FFFF" data-order="random"></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = true;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>(() => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => fn())
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      const usePjax = true
+      true 
+        ? (usePjax ? pjax.loadUrl('/404.html') : window.location.href = '/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})()</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
